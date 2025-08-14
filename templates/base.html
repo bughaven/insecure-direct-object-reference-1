@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}JustApp{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-gray-900 to-black min-h-screen text-white">
+
+  <!-- Navbar -->
+  <nav class="backdrop-blur-lg bg-white/10 border-b border-white/20 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="/" class="text-2xl font-bold tracking-wide hover:text-cyan-300 transition">JustApp</a>
+      <div>
+        <ul class="flex space-x-6 text-sm font-medium">
+          {% if current_user.is_authenticated %}
+            <li><a href="{{ url_for('user_profile', user_id=get_user.id) }}" class="hover:text-cyan-300 transition">My Profile</a></li>
+            <li><a href="{{ url_for('logout') }}" class="hover:text-red-400 transition">Logout</a></li>
+          {% else %}
+            <li><a href="{{ url_for('login') }}" class="hover:text-cyan-300 transition">Login</a></li>
+            <li><a href="{{ url_for('register') }}" class="hover:text-green-300 transition">Register</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <div class="bg-white/5 backdrop-blur-lg rounded-xl p-6 shadow-xl border border-white/20">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-white/20 py-6 text-center text-sm text-gray-400">
+    &copy; 2025 JustApp. All rights reserved.
+  </footer>
+
+
+</body>
+</html>

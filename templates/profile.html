@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <h2 class="text-3xl font-bold mb-6 text-cyan-300 border-b border-white/20 pb-2">User Profile</h2>
+
+  <div class="overflow-hidden rounded-xl shadow-xl border border-white/20 backdrop-blur-lg bg-white/5">
+    <table class="w-full text-left text-white">
+      <tbody>
+        <tr class="hover:bg-white/10 transition">
+          <td class="px-6 py-3 w-1/4 bg-white/10 font-semibold text-gray-200 uppercase tracking-wide border-r border-white/20">
+            ID
+          </td>
+          <td class="px-6 py-3">{{ user.id }}</td>
+        </tr>
+        <tr class="hover:bg-white/10 transition">
+          <td class="px-6 py-3 w-1/4 bg-white/10 font-semibold text-gray-200 uppercase tracking-wide border-r border-white/20">
+            Username
+          </td>
+          <td class="px-6 py-3">{{ user.username }}</td>
+        </tr>
+        <tr class="hover:bg-white/10 transition">
+          <td class="px-6 py-3 w-1/4 bg-white/10 font-semibold text-gray-200 uppercase tracking-wide border-r border-white/20">
+            Email
+          </td>
+          <td class="px-6 py-3">{{ user.email }}</td>
+        </tr>
+        <tr class="hover:bg-white/10 transition">
+          <td class="px-6 py-3 w-1/4 bg-white/10 font-semibold text-gray-200 uppercase tracking-wide border-r border-white/20">
+            Role
+          </td>
+          <td class="px-6 py-3">{{ user.role }}</td>
+        </tr>
+        <tr class="hover:bg-white/10 transition">
+          <td class="px-6 py-3 w-1/4 bg-white/10 font-semibold text-gray-200 uppercase tracking-wide border-r border-white/20">
+            Note
+          </td>
+          <td class="px-6 py-3">{{ user.note }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-6 text-center">
+    <a href="{{ url_for('index') }}" 
+       class="px-5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black font-semibold shadow-md transition">
+      Back to Home
+    </a>
+  </div>
+</div>
+{% endblock %}
